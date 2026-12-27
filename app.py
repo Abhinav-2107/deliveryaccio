@@ -70,6 +70,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(data)))
+        self.send_header("X-Dellivery-Revision", BUILD_REVISION)
         self.end_headers()
         self.wfile.write(data)
 
@@ -86,12 +87,15 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/health":
             return self.send(200, {"ok": True})
         if path == "/api/shipments":
+            if not KEY:
+                seed_demo()
             query = parse_qs(urlparse(self.path).query)
             rows = [public_row(r) for r in store.list()]
             for field in ("status", "brand"):
                 if query.get(field):
                     rows = [r for r in rows if r[field] == query[field][0]]
-            return self.send(200, {"shipments": rows, "pilot_cost_inr": os.environ.get("PILOT_COST_INR")})
+            return self.send(200, {"shipments": rows, "pilot_cost_inr": os.environ.get("PILOT_COST_INR"),
+                                   "mode": "tms" if KEY else "demo"})
         if path.startswith("/api/shipments/"):
             try:
                 sid = path.split("/")[3]
