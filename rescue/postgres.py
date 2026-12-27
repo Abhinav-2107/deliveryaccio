@@ -24,6 +24,9 @@ class Cursor:
     def fetchall(self):
         return [Row(row) for row in self.cursor.fetchall()]
 
+    def __iter__(self):
+        return iter(self.fetchall())
+
 
 class Connection:
     def __init__(self, conn):

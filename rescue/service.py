@@ -142,8 +142,14 @@ class Store:
 
     def list(self):
         with self.db() as db:
-            ids = [r[0] for r in db.execute("SELECT id FROM sessions ORDER BY created DESC")]
-        return [self.get(sid) for sid in ids]
+            rows = db.execute("SELECT * FROM sessions ORDER BY created DESC").fetchall()
+        result = []
+        for row in rows:
+            item = dict(row)
+            item["event"] = json.loads(item["event"])
+            item["state"] = json.loads(item["state"])
+            result.append(item)
+        return result
 
     def opt(self, identity):
         if identity:
