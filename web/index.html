@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dellivery · NDR desk</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#172a38;font:14px/1.5 system-ui,-apple-system,sans-serif}header{height:68px;background:#102b3c;color:white;display:flex;align-items:center;padding:0 5%;gap:13px}.mark{width:34px;height:34px;border-radius:11px;background:#49dfb2;color:#102b3c;display:grid;place-items:center;font-size:22px;font-weight:900}.brand{font-size:21px;font-weight:750;letter-spacing:-.8px}.divider{height:24px;width:1px;background:#527080;margin:0 6px}.sub{color:#c3d3dc}.live{margin-left:auto;background:#203f4e;border:1px solid #426473;color:#9cf2ce;border-radius:30px;padding:5px 12px;font-size:12px}.live:before{content:'●';margin-right:7px}main{max-width:1440px;margin:auto;padding:30px 5% 50px}.eyebrow{color:#56717f;text-transform:uppercase;letter-spacing:1.5px;font-size:11px;font-weight:750}h1{font-size:32px;letter-spacing:-1.5px;margin:2px 0 2px}h2{font-size:19px;margin:0;letter-spacing:-.5px}.muted{color:#617786}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:24px 0}.card,.panel{background:white;border:1px solid #dce4e8;border-radius:14px}.card{padding:17px 19px}.metric{font-size:30px;font-weight:750;letter-spacing:-1px;margin:5px 0 0}.caption{font-size:12px;color:#617786}.workspace{display:grid;grid-template-columns:minmax(285px,38%) minmax(0,1fr);gap:16px;align-items:start}.panel{overflow:hidden}.panelhead{padding:17px 19px;border-bottom:1px solid #e2e8ec}.filters{display:flex;gap:8px;margin-top:12px}input,select,button{font:inherit}input,select{border:1px solid #cdd9df;background:white;color:#172a38;border-radius:8px;padding:9px 10px;min-width:0}select{flex:1}button{cursor:pointer;border:0;border-radius:8px;background:#126e60;color:white;padding:9px 13px;font-weight:650}button.secondary{background:#edf3f4;color:#235466;border:1px solid #d4e1e5}button:disabled{opacity:.5;cursor:default}.list{max-height:650px;overflow:auto}.item{display:block;width:100%;text-align:left;background:white;color:inherit;border-radius:0;border-bottom:1px solid #e8eef0;padding:15px 19px;font-weight:400}.item:hover,.item.selected{background:#eaf7f3}.item.selected{box-shadow:inset 4px 0 #16836e}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.awb{font-weight:750;font-size:15px}.pill{border-radius:20px;padding:3px 9px;font-size:11px;font-weight:700;background:#edf1f4;color:#486170}.pill.active{background:#fff0d5;color:#87520b}.pill.resolved{background:#d9f5e8;color:#14664c}.pill.opted_out,.pill.closed{background:#e8edf1;color:#506474}.reason{font-size:12px;color:#546c7a;margin-top:5px}.detailhead{padding:19px 22px;border-bottom:1px solid #dce4e8}.tabs{display:flex;gap:16px;margin-top:12px}.tabs button{background:transparent;color:#526b78;border-radius:0;padding:4px 0;font-size:13px}.tabs button.on{color:#116e5c;border-bottom:2px solid #116e5c}.thread{background:#f3f7f5;min-height:330px;max-height:510px;overflow:auto;padding:20px 22px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:85%;padding:10px 14px;border-radius:13px;background:white;border:1px solid #dce7e1;white-space:pre-wrap;overflow-wrap:anywhere}.bubble.customer{align-self:flex-end;background:#d5f2e5;border-color:#c5e6d8}.bubble small{display:block;font-size:10px;color:#567066;margin-bottom:3px;font-weight:700}.event{text-align:center;font-size:11px;color:#587265;padding:4px}.composer{padding:15px 20px;border-top:1px solid #dce4e8}.compose{display:flex;gap:8px;margin-top:7px}.compose input{flex:1}.empty{padding:35px;text-align:center;color:#617786}.timeline{padding:18px 22px;min-height:330px;max-height:510px;overflow:auto}.entry{border-left:2px solid #c5ddd4;padding:0 0 15px 14px;margin-left:5px}.entry strong{display:block}.error{color:#a53b2c;font-size:12px}.foot{margin-top:14px;color:#617786;font-size:12px}@media(max-width:760px){main{padding:20px 14px}.metrics{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}.list{max-height:260px}.sub,.divider{display:none}}
+.metrics{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+</style>
+</head>
+<body>
+<header><div class="mark">D</div><div class="brand">Dellivery</div><div class="divider"></div><div class="sub">Last-mile operations</div><div class="live">Live desk</div></header>
+<main>
+<div class="eyebrow">Operations / NDR rescue</div><h1>Delivery rescue desk</h1>
+<div class="muted">Monitor customer conversations and manage delivery exceptions.</div>
+<section class="metrics" id="metrics"></section>
+<section class="workspace">
+<div class="panel"><div class="panelhead"><div class="row"><h2>Shipments</h2><span id="count" class="pill"></span></div>
+<div class="filters"><select id="status"><option value="">All statuses</option><option>active</option><option>resolved</option><option>handoff</option><option>closed</option><option>opted_out</option></select><select id="brand"><option value="">All brands</option></select></div>
+<input id="search" placeholder="Search AWB" style="width:100%;margin-top:9px"></div><div class="list" id="list"></div></div>
+<div class="panel"><div class="detailhead"><div class="row"><div><div class="eyebrow">Conversation</div><h2 id="title">Select a shipment</h2></div><button class="secondary" id="take" disabled>Take over</button></div>
+<div class="muted" id="subtitle"></div><div class="tabs"><button class="on" id="chatTab">Chat</button><button id="timeTab">Timeline</button><a id="customerLink" target="_blank" rel="noopener" style="color:#126e60;font-size:13px">Customer chat</a></div></div>
+<div id="content" class="thread"><div class="empty">Select a shipment to view its conversation.</div></div>
+<div class="composer" id="composer" hidden><div class="caption" id="mode"></div><form class="compose" id="form"><input id="message" placeholder="Enter a customer reply" autocomplete="off" required><button>Send</button></form>
+<details id="manual" hidden style="margin-top:12px"><summary>Record a confirmed desk outcome</summary>
+<form id="manualForm" style="display:grid;gap:8px;margin-top:8px"><select id="action"><option value="reattempt">Re-attempt</option><option value="address">Address update</option><option value="prepaid">Switch to prepaid</option><option value="rto">Confirm return</option></select>
+<div id="fields" style="display:grid;gap:6px"></div><button>Confirm and write to TMS</button></form></details>
+<div id="error" class="error"></div></div></div>
+</section><div class="foot">Rescue rate reflects confirmed chat actions. Verify delivery in the TMS before counting a delivered shipment.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let rows=[],selected=null,tab='chat',detail=null,busy=false,cost=null;
+const pretty=s=>(s||'').replaceAll('_',' ').toLowerCase().replace(/^./,c=>c.toUpperCase());
+function el(tag,txt,cls){let n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
+async function api(path,body){let r=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});let j=await r.json();if(!r.ok)throw Error(j.error||'Request failed');return j}
+function metrics(){let n=rows.length,res=rows.filter(r=>r.status==='resolved').length,resc=rows.filter(r=>r.status==='resolved'&&['reattempt','address','prepaid'].includes(r.outcome)).length;
+let times=rows.filter(r=>r.status==='resolved').map(r=>(new Date(r.updated)-new Date(r.created))/60000).sort((a,b)=>a-b);
+let mid=Math.floor(times.length/2),med=times.length?(times.length%2?times[mid]:(times[mid-1]+times[mid])/2).toFixed(1)+'m':'—';
+$('metrics').replaceChildren(...[['Contacted',n,'Conversations opened'],['Resolved',res,'Confirmed outcomes'],['Rescue rate',n?(100*resc/n).toFixed(1)+'%':'—','Rescue actions / contacted'],['Median time',med,'Open to resolution']].map(([a,b,c])=>{let x=el('div',undefined,'card');x.append(el('div',a,'muted'),el('div',b,'metric'),el('div',c,'caption'));return x}));
+if(cost!==null&&Number.isFinite(Number(cost))){let x=el('div',undefined,'card');x.append(el('div','Cost / rescue','muted'),el('div',resc?'₹'+(Number(cost)/resc).toFixed(2):'—','metric'),el('div','Configured pilot spend','caption'));$('metrics').append(x)}}
+function list(){let filtered=rows.filter(r=>(!$('status').value||r.status===$('status').value)&&(!$('brand').value||r.brand===$('brand').value)&&r.awb.toLowerCase().includes($('search').value.toLowerCase()));
+$('count').textContent=filtered.length;$('list').replaceChildren(...filtered.map(r=>{let b=el('button',undefined,'item'+(r.id===selected?' selected':''));let h=el('div',undefined,'row');h.append(el('span',r.awb,'awb'),el('span',pretty(r.status),'pill '+r.status));b.append(h,el('div',r.brand+' · '+pretty(r.reason),'reason'));b.onclick=()=>{selected=r.id;tab='chat';$('error').textContent='';loadDetail();list()};return b}));if(!filtered.length)$('list').append(el('div','No matching shipments.','empty'))}
+function renderDetail(){if(!detail)return;let r=detail.shipment;$('title').textContent=r.awb;$('subtitle').textContent=r.brand+' · '+pretty(r.reason)+' · '+pretty(r.language);
+$('customerLink').href='/chat/'+r.id;
+$('take').disabled=!['active','handoff'].includes(r.status);$('take').textContent=r.human?'Return to agent':'Take over';
+$('chatTab').className=tab==='chat'?'on':'';$('timeTab').className=tab==='time'?'on':'';
+let c=$('content');c.className=tab==='chat'?'thread':'timeline';c.replaceChildren();
+for(let t of detail.timeline){if(tab==='chat'){if(['agent','customer','human'].includes(t.kind)){let b=el('div',undefined,'bubble '+t.kind);b.append(el('small',t.kind==='agent'?'Dellivery agent':t.kind==='human'?'Desk agent':'Customer'),el('div',t.text));c.append(b)}else if(['write_complete','takeover','write_failed'].includes(t.kind))c.append(el('div',pretty(t.kind)+' · '+(t.action||''),'event'))}
+else{let e=el('div',undefined,'entry');e.append(el('strong',pretty(t.kind)),el('div',new Date(t.at).toLocaleString(),'caption'),el('div',t.text||t.action||t.reason||''));c.append(e)}}
+if(tab==='chat')c.scrollTop=c.scrollHeight;
+$('composer').hidden=r.status!=='active'||tab!=='chat';$('mode').textContent=r.human?'Desk reply to customer':'Customer simulator · send a message to the agent';$('message').placeholder=r.human?'Write a desk reply':'Enter a customer reply';
+$('manual').hidden=!r.human}
+async function loadDetail(){if(!selected)return;let id=selected;try{let d=await api('/api/shipments/'+id);if(id===selected){detail=d;renderDetail()}}catch(e){$('error').textContent=e.message}}
+async function refresh(){try{let data=await api('/api/shipments');rows=data.shipments;cost=data.pilot_cost_inr;let old=$('brand').value;let brands=[...new Set(rows.map(r=>r.brand))].sort();$('brand').replaceChildren(new Option('All brands',''),...brands.map(b=>new Option(b,b)));$('brand').value=old;metrics();list();if(!selected&&rows.length)selected=rows[0].id;if(selected&&!busy)await loadDetail()}catch(e){$('error').textContent=e.message}}
+$('status').onchange=list;$('brand').onchange=list;$('search').oninput=list;
+$('chatTab').onclick=()=>{tab='chat';renderDetail()};$('timeTab').onclick=()=>{tab='time';renderDetail()};
+$('take').onclick=async()=>{if(!detail)return;try{await api('/api/shipments/'+selected+'/takeover',{enabled:!detail.shipment.human});await refresh()}catch(e){$('error').textContent=e.message}};
+$('form').onsubmit=async e=>{e.preventDefault();let text=$('message').value;if(!text.trim())return;busy=true;try{await api('/api/shipments/'+selected+'/'+(detail.shipment.human?'reply':'messages'),{text});$('message').value='';$('error').textContent=''}catch(err){$('error').textContent=err.message}finally{busy=false;await refresh()}};
+function fields(){let a=$('action').value,c=$('fields');c.replaceChildren();let names=a==='reattempt'?['date','slot']:a==='address'?['line1','landmark','city','pincode']:[];for(let n of names){let x;if(n==='slot'){x=el('select');for(let v of ['morning','afternoon','evening'])x.append(new Option(v,v))}else{x=el('input');x.placeholder=n;x.required=true;if(n==='date')x.type='date'}x.id='field_'+n;c.append(x)}}
+$('action').onchange=fields;fields();
+$('manualForm').onsubmit=async e=>{e.preventDefault();if(!confirm('Has the customer confirmed this outcome? Write it to the TMS?'))return;let payload={};for(let x of $('fields').children)payload[x.id.slice(6)]=x.value;try{await api('/api/shipments/'+selected+'/resolve',{action:$('action').value,payload});$('error').textContent='';await refresh()}catch(err){$('error').textContent=err.message}};
+refresh();setInterval(refresh,10000);
+</script>
+</body></html>

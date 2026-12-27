@@ -1,0 +1,9 @@
+{
+  "framework": "flask",
+  "functions": {
+    "app.py": {"includeFiles": "{web/**,brands.json}"}
+  },
+  "crons": [
+    {"path": "/api/cron/tick", "schedule": "0 0 * * *"}
+  ]
+}

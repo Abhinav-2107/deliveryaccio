@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dellivery delivery chat</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dfece6;font:15px/1.5 system-ui;color:#183c30}
+main{max-width:540px;height:100dvh;margin:auto;background:#f2f7f3;display:flex;flex-direction:column}
+header{background:#125e4b;color:white;padding:18px 22px;display:flex;gap:12px;align-items:center}
+.logo{border-radius:50%;background:#8ee2b9;color:#125e4b;width:40px;height:40px;display:grid;place-items:center;font-weight:800}
+small{display:block;opacity:.8}#messages{flex:1;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:10px}
+.bubble{background:white;border-radius:14px 14px 14px 3px;padding:10px 14px;max-width:88%;box-shadow:0 1px 2px #0002;white-space:pre-wrap;overflow-wrap:anywhere}
+.mine{align-self:flex-end;background:#c8efd9;border-radius:14px 14px 3px 14px}
+form{display:flex;gap:8px;padding:12px;background:white}input{flex:1;min-width:0;border:1px solid #c8d9cf;border-radius:24px;padding:12px;font:inherit}
+button{border:0;border-radius:24px;background:#126e56;color:white;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}
+#error{color:#973d32;padding:0 12px;background:white}
+</style></head><body><main><header><div class="logo">D</div><div><b>Dellivery support</b><small>Delivery assistance</small></div></header>
+<div id="messages"></div><form id="form"><input id="input" placeholder="Type a message" required autocomplete="off"><button>Send</button></form><div id="error"></div></main>
+<script>
+const sid=location.pathname.split('/')[2],box=document.getElementById('messages'),input=document.getElementById('input'),err=document.getElementById('error');
+let seen=0, sending=false, finished=false;
+function bubble(t,mine){let b=document.createElement('div');b.className='bubble'+(mine?' mine':'');b.textContent=t;box.append(b);box.scrollTop=box.scrollHeight}
+async function sync(initial=false){try{if(sending)return;let r=await fetch('/api/shipments/'+sid),d=await r.json();if(!r.ok)throw Error('Chat unavailable');let messages=d.timeline.filter(t=>['agent','customer','human'].includes(t.kind));for(let t of messages.slice(seen))bubble(t.text,t.kind==='customer');seen=messages.length;finished=d.shipment.status!=='active';input.disabled=finished}catch(e){err.textContent=e.message}}
+document.getElementById('form').onsubmit=async e=>{e.preventDefault();let text=input.value.trim();if(!text)return;sending=true;input.disabled=true;try{let r=await fetch('/api/shipments/'+sid+'/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})}),d=await r.json();if(!r.ok)throw Error('Message could not be delivered');bubble(text,true);input.value='';for(let m of d.messages)bubble(m.text,false);err.textContent='';let snapshot=await (await fetch('/api/shipments/'+sid)).json();seen=snapshot.timeline.filter(t=>['agent','customer','human'].includes(t.kind)).length;finished=snapshot.shipment.status!=='active'}catch(e){err.textContent=e.message}finally{sending=false;input.disabled=finished;if(!finished)input.focus()}};
+sync(true);setInterval(()=>sync(),5000);
+</script></body></html>

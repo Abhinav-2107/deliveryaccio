@@ -1,0 +1,7 @@
+{
+  "default": {
+    "tone": "polite",
+    "languages": ["en", "hinglish", "hi", "ta"],
+    "allowed_actions": ["reattempt", "address", "prepaid", "rto"]
+  }
+}
