@@ -137,7 +137,7 @@ def slot_from(text, now=None):
     ]
     if re.search(r"day after tomorrow|parso|परसों|परसो|மறுநாள்", t):
         offset = 2
-    elif re.search(r"tomorrow|\bkal\b|कल|நாளை|நாளைக்கு", t):
+    elif re.search(r"\b(?:tomorrow|tomm?or?ow|tmrw|tmr|next day|the following day|kal)\b|कल|நாளை|நாளைக்கு", t):
         offset = 1
     elif re.search(r"today|aaj|आज|இன்று", t):
         offset = 0
@@ -179,7 +179,7 @@ def classify(text, pending=None):
     if re.search(r"cricket|weather|movie|score today|news headlines|मैच कौन|मौसम|வானிலை", t):
         return "redirect", None
     if pending and re.search(r"^(yes|yeah|yep|confirm|correct|ok|okay|haan|han|ha |हाँ|हां|जी हाँ|ஆமாம்|ஆம்|சரி)", t):
-        if not re.search(r"\b(no|not|change|wrong|nahi|but|instead|tomorrow|parso|kal)\b|नहीं|लेकिन|कल|இல்லை|நாளை", t):
+        if not re.search(r"\b(no|not|change|wrong|nahi|but|instead|tomorrow|tomm?or?ow|tmrw|tmr|next day|following day|parso|kal)\b|नहीं|लेकिन|कल|இல்லை|நாளை", t):
             return "commit", pending
     if re.search(r"never ordered|didn.t order|not ordered|cancel|return it|order hi nahi|maine.*nahi|wapas le jao|वापस ले जाइए|नहीं मंगाया|ऑर्डर नहीं|வேண்டாம்|ஆர்டர் செய்யவில்லை", t):
         return "rto", {"reason": "Customer requested return"}
@@ -191,6 +191,6 @@ def classify(text, pending=None):
     slot = slot_from(t)
     if slot:
         return "reattempt", slot
-    if re.search(r"tomorrow|parso|\bkal\b|morning|evening|afternoon|कल|நாளை|மாலை|காலை", t):
+    if re.search(r"tomorrow|tomm?or?ow|tmrw|tmr|next day|following day|parso|\bkal\b|morning|evening|afternoon|कल|நாளை|மாலை|காலை", t):
         return "slot", None
     return "redirect", None

@@ -81,6 +81,13 @@ class WorkflowTests(unittest.TestCase):
         self.assertIsNone(agent.slot_from("today morning", date(2026, 12, 27)))
         self.assertEqual(agent.slot_from("parso shaam", monday)["date"], "2026-12-23")
 
+    def test_tomorrow_variants(self):
+        monday = date(2026, 12, 21)
+        for text in ("tomorrow morning", "tommorow morning", "next day and morning", "tmrw morning"):
+            with self.subTest(text=text):
+                result = agent.slot_from(text, monday)
+                self.assertEqual((result["date"], result["slot"]), ("2026-12-22", "morning"))
+
     def test_no_promises_or_implicit_writes(self):
         sid = self.session("CUSTOMER_REFUSED")
         self.svc.message(sid, "Give me a discount")
