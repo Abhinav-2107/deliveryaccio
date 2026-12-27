@@ -53,6 +53,26 @@ def maintain():
         time.sleep(15)
 
 
+def sync_hosted_feed():
+    if not KEY or not os.environ.get("DATABASE_URL"):
+        return
+    with store.db() as db:
+        db.execute("CREATE TABLE IF NOT EXISTS poll_state (id TEXT PRIMARY KEY, page INTEGER, last_run DOUBLE PRECISION)")
+        db.execute("INSERT INTO poll_state VALUES ('feed',1,0) ON CONFLICT DO NOTHING")
+        row = db.execute("SELECT page,last_run FROM poll_state WHERE id='feed' FOR UPDATE").fetchone()
+        now = time.time()
+        if now - row["last_run"] < 60:
+            return
+        page = row["page"]
+        db.execute("UPDATE poll_state SET last_run=? WHERE id='feed'", (now,))
+    result = Client(KEY).request("/v1/ndr?status=open&page=%s&per_page=50" % page)
+    for event in result["data"]:
+        store.create(event, KEY)
+    with store.db() as db:
+        db.execute("UPDATE poll_state SET page=? WHERE id='feed'", (result.get("next_page") or 1,))
+    service.tick(int(os.environ.get("REMINDER_SECONDS", "1800")))
+
+
 def public_row(row):
     s = row["state"]
     return {"id": row["id"], "awb": row["awb"], "brand": row["event"]["brand"],
@@ -86,9 +106,20 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, (ROOT / "web" / "chat.html").read_bytes(), "text/html; charset=utf-8")
         if path == "/health":
             return self.send(200, {"ok": True})
+        if path == "/api/cron/tick":
+            try:
+                sync_hosted_feed()
+                return self.send(200, {"ok": True})
+            except TmsError:
+                return self.send(503, {"error": "TMS temporarily unavailable"})
         if path == "/api/shipments":
             if not KEY:
                 seed_demo()
+            elif os.environ.get("DATABASE_URL"):
+                try:
+                    sync_hosted_feed()
+                except TmsError:
+                    return self.send(503, {"error": "TMS temporarily unavailable"})
             query = parse_qs(urlparse(self.path).query)
             rows = [public_row(r) for r in store.list()]
             for field in ("status", "brand"):
