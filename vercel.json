@@ -1,7 +1,7 @@
 {
   "framework": "flask",
   "functions": {
-    "app.py": {"includeFiles": "{web/**,brands.json}"}
+    "app.py": {"includeFiles": "{web/**,brands.json,vercel_web.py,rescue/**}"}
   },
   "crons": [
     {"path": "/api/cron/tick", "schedule": "0 0 * * *"}

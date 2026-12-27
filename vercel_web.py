@@ -11,6 +11,11 @@ def create_app(core):
     app = Flask(__name__)
     store, service = core.store, core.service
 
+    @app.after_request
+    def revision(response):
+        response.headers["X-Dellivery-Revision"] = core.BUILD_REVISION
+        return response
+
     def maintenance():
         # A hosted instance without a TMS key is a synthetic demo. Seed it
         # before the polling cooldown so a fresh deployment has usable rows.

@@ -10,6 +10,7 @@ from rescue.service import Store, Service, dumps
 from rescue.tms import Client, TmsError
 
 ROOT = Path(__file__).resolve().parent
+BUILD_REVISION = "demo-initialization-v2"
 DB = os.environ.get("DB_PATH", "/tmp/pilot.sqlite3" if os.environ.get("VERCEL") else str(ROOT / "pilot.sqlite3"))
 if os.environ.get("DATABASE_URL"):
     from rescue.postgres import PostgresStore
