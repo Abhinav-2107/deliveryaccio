@@ -12,10 +12,17 @@ def create_app(core):
     store, service = core.store, core.service
 
     def maintenance():
+        # A hosted instance without a TMS key is a synthetic demo. Seed it
+        # before the polling cooldown so a fresh deployment has usable rows.
+        if not core.KEY:
+            with store.db() as db:
+                seeded = db.execute("SELECT id FROM sessions WHERE tenant='demo' LIMIT 1").fetchone()
+            if not seeded:
+                core.seed_demo()
+            service.tick(int(os.environ.get("REMINDER_SECONDS", "1800")))
+            return
         # Work is bounded per invocation. A later request resumes the feed.
         if not os.environ.get("DATABASE_URL"):
-            if not core.KEY and os.environ.get("DEMO_MODE", "true").lower() == "true":
-                core.seed_demo()
             return
         with store.db() as db:
             db.execute("CREATE TABLE IF NOT EXISTS poll_state (id TEXT PRIMARY KEY, page INTEGER, last_run DOUBLE PRECISION)")
@@ -61,7 +68,8 @@ def create_app(core):
         for field in ("status", "brand"):
             if request.args.get(field):
                 rows = [r for r in rows if r[field] == request.args[field]]
-        return jsonify(shipments=rows, pilot_cost_inr=os.environ.get("PILOT_COST_INR"))
+        return jsonify(shipments=rows, pilot_cost_inr=os.environ.get("PILOT_COST_INR"),
+                       mode="tms" if core.KEY else "demo")
 
     @app.get("/api/shipments/<sid>")
     def detail(sid):

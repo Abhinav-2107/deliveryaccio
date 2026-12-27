@@ -9,7 +9,7 @@
 </style>
 </head>
 <body>
-<header><div class="mark">D</div><div class="brand">Dellivery</div><div class="divider"></div><div class="sub">Last-mile operations</div><div class="live">Live desk</div></header>
+<header><div class="mark">D</div><div class="brand">Dellivery</div><div class="divider"></div><div class="sub">Last-mile operations</div><div class="live" id="modeBadge">Live desk</div></header>
 <main>
 <div class="eyebrow">Operations / NDR rescue</div><h1>Delivery rescue desk</h1>
 <div class="muted">Monitor customer conversations and manage delivery exceptions.</div>
@@ -52,7 +52,7 @@ if(tab==='chat')c.scrollTop=c.scrollHeight;
 $('composer').hidden=r.status!=='active'||tab!=='chat';$('mode').textContent=r.human?'Desk reply to customer':'Customer simulator · send a message to the agent';$('message').placeholder=r.human?'Write a desk reply':'Enter a customer reply';
 $('manual').hidden=!r.human}
 async function loadDetail(){if(!selected)return;let id=selected;try{let d=await api('/api/shipments/'+id);if(id===selected){detail=d;renderDetail()}}catch(e){$('error').textContent=e.message}}
-async function refresh(){try{let data=await api('/api/shipments');rows=data.shipments;cost=data.pilot_cost_inr;let old=$('brand').value;let brands=[...new Set(rows.map(r=>r.brand))].sort();$('brand').replaceChildren(new Option('All brands',''),...brands.map(b=>new Option(b,b)));$('brand').value=old;metrics();list();if(!selected&&rows.length)selected=rows[0].id;if(selected&&!busy)await loadDetail()}catch(e){$('error').textContent=e.message}}
+async function refresh(){try{let data=await api('/api/shipments');rows=data.shipments;cost=data.pilot_cost_inr;$('modeBadge').textContent=data.mode==='demo'?'Demo desk':'Live desk';let old=$('brand').value;let brands=[...new Set(rows.map(r=>r.brand))].sort();$('brand').replaceChildren(new Option('All brands',''),...brands.map(b=>new Option(b,b)));$('brand').value=old;metrics();list();if(!selected&&rows.length)selected=rows[0].id;if(selected&&!busy)await loadDetail()}catch(e){$('error').textContent=e.message}}
 $('status').onchange=list;$('brand').onchange=list;$('search').oninput=list;
 $('chatTab').onclick=()=>{tab='chat';renderDetail()};$('timeTab').onclick=()=>{tab='time';renderDetail()};
 $('take').onclick=async()=>{if(!detail)return;try{await api('/api/shipments/'+selected+'/takeover',{enabled:!detail.shipment.human});await refresh()}catch(e){$('error').textContent=e.message}};
